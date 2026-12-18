@@ -1,9 +1,18 @@
 from rest_framework import serializers
-from news_app.models import forum_comment
 
-# Serializer for the comment model
+from news_app.models import ForumComment
+
+
 class ForumCommentSerializer(serializers.ModelSerializer):
-    # calling the comment model and all its fields
+    author_name = serializers.CharField(source="author.name", read_only=True)
+
     class Meta:
-        model = forum_comment
-        fields = '__all__'
+        model = ForumComment
+        fields = ["id", "content", "created_at", "author_id", "author_name"]
+        read_only_fields = ["id", "created_at", "author_id", "author_name"]
+
+    def validate_content(self, value):
+        value = value.strip()
+        if not value:
+            raise serializers.ValidationError("Reply cannot be empty.")
+        return value

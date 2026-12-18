@@ -1,15 +1,18 @@
+from django.conf import settings
 from django.db import models
-from .user import users
-from .forum_post import forum_post
 
-# table for forum post comments by community members
-class forum_comment(models.Model):
+from .forum_post import ForumPost
+
+
+class ForumComment(models.Model):
+    """Reply in a forum thread (ERD: forum_post_reply)."""
     content = models.TextField()
     created_at = models.DateTimeField(auto_now_add=True)
-    # the author will be foreign key from users table
-    author = models.ForeignKey(users, on_delete=models.CASCADE)
-    # the forum post will be foreign key from forum_post table
-    forum_post = models.ForeignKey(forum_post, on_delete=models.CASCADE)
+    author = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="forum_comments")
+    forum_post = models.ForeignKey(ForumPost, on_delete=models.CASCADE, related_name="comments")
+
+    class Meta:
+        ordering = ["created_at"]
 
     def __str__(self):
-        return f'Comment by {self.author.name} on {self.forum_post.title}'
+        return f"Reply by {self.author.name} on {self.forum_post.title}"

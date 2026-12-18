@@ -1,9 +1,12 @@
 from rest_framework import serializers
-from news_app.models import blog_post
 
-# Serializer for the blog post model
+from news_app.models import BlogPost
+
+
 class BlogPostSerializer(serializers.ModelSerializer):
-    # calling the blog post model and all its fields
+    author_name = serializers.CharField(source="author.name", read_only=True)
+
     class Meta:
-        model = blog_post
-        fields = '__all__'
+        model = BlogPost
+        fields = ["id", "title", "slug", "content", "status", "views", "created_at", "author_id", "author_name"]
+        read_only_fields = ["id", "slug", "views", "created_at", "author_id", "author_name"]

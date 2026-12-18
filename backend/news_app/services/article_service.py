@@ -1,114 +1,43 @@
 from datetime import timedelta
+
+from django.db.models import F, Q
 from django.utils import timezone
 
-from news_app.models.article import news_article
+from news_app.models import Article
+from news_app.models.article import PostStatus
+from news_app.utils.slug_generator import unique_slug
 
-# checking if an article is trending or not based on the number of views and the published date
-def is_trending_article(article):
-    """
-    Check if a single article is trending.
-    """
 
-    one_week_ago = timezone.now() - timedelta(days=7)
+def published_articles():
+    return Article.objects.filter(status=PostStatus.PUBLISHED).select_related("author", "category")
 
-    if article.published_at >= one_week_ago and article.views > 100:
-        return True
 
-    return False
+def trending_articles(limit=5, days=30):
+    """Most-read published articles from the last `days` days."""
+    since = timezone.now() - timedelta(days=days)
+    return published_articles().filter(published_at__gte=since).order_by("-views", "-published_at")[:limit]
 
-# getting all the trending articles
-def get_trending_articles():
-    """
-    Get all trending articles.
-    """
 
-    one_week_ago = timezone.now() - timedelta(days=7)
+def filter_articles(qs, category=None, query=None):
+    if category:
+        qs = qs.filter(category__slug=category)
+    if query:
+        qs = qs.filter(Q(title__icontains=query) | Q(summary__icontains=query) | Q(content__icontains=query))
+    return qs
 
-    return news_article.objects.filter(
-        published_at__gte=one_week_ago,
-        views__gt=100
-    ).order_by("-views")[:10]
 
-# getting all the articles ordered by published date
-def get_all_articles():
-    """
-    Get all articles.
-    """
-    return news_article.objects.all().order_by("-published_at")
+def save_article(serializer, author):
+    """Create/update an article, assigning slug and publish date as needed."""
+    instance = serializer.instance
+    status = serializer.validated_data.get("status", instance.status if instance else PostStatus.DRAFT)
+    extra = {}
+    if instance is None:
+        extra["author"] = author
+        extra["slug"] = unique_slug(Article, serializer.validated_data["title"])
+    if status == PostStatus.PUBLISHED and not (instance and instance.published_at):
+        extra["published_at"] = timezone.now()
+    return serializer.save(**extra)
 
-# adding a new article to the database
-def add_article(title, content, author):
-    """
-    Add a new article to the database.
-    """
-    article = news_article.objects.create(
-        title=title,
-        content=content,
-        author=author
-    )
-    return article
 
-# updating an existing article in the database
-def update_article(article_id, title=None, content=None):
-    """
-    Update an existing article in the database.
-    """
-    try:
-        article = news_article.objects.get(id=article_id)
-        if title:
-            article.title = title
-        if content:
-            article.content = content
-        article.save()
-        return article
-    except news_article.DoesNotExist:
-        return None
-    
-
-# deleting an article from the database
-def delete_article(article_id):
-    """
-    Delete an article from the database.
-    """
-    try:
-        article = news_article.objects.get(id=article_id)
-        article.delete()
-        return True
-    except news_article.DoesNotExist:
-        return False
-
-# getting a single article by its id
-def get_article_by_id(article_id):
-    """
-    Get a single article by its id.
-    """
-    try:
-        return news_article.objects.get(id=article_id)
-    except news_article.DoesNotExist:
-        return None
-
-# getting articles by a specific author
-def get_articles_by_author(author):
-    """
-    Get articles by a specific author.
-    """
-    return news_article.objects.filter(author=author).order_by("-published_at")
-
-# getting articles published within a specific date range
-def get_articles_by_date_range(start_date, end_date):
-    """
-    Get articles published within a specific date range.
-    """
-    return news_article.objects.filter(
-        published_at__gte=start_date,
-        published_at__lte=end_date
-    ).order_by("-published_at")
-
-# getting articles that contain a specific keyword in the title or content
-def get_articles_by_keyword(keyword):
-    """
-    Get articles that contain a specific keyword in the title or content.
-    """
-    return news_article.objects.filter(
-        Q(title__icontains=keyword) | Q(content__icontains=keyword)
-    ).order_by("-published_at")
+def increment_views(article_id):
+    return Article.objects.filter(id=article_id, status=PostStatus.PUBLISHED).update(views=F("views") + 1)

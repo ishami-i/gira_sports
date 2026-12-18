@@ -1,55 +1,40 @@
-import re
-from datetime import datetime
-from django.utils import timezone
-from django.contrib.postgres.search import TrigramSimilarity
-from news_app.models.article import news_article
+from django.db.models import Q
 
-# the regex pattern to match
-query_pattern = re.compile(r'^[a-zA-Z0-9\s]{6, }$')
-# searching for articles based on a query string
+from news_app.models import BlogPost, ForumPost
+from news_app.models.article import PostStatus
+from news_app.services.article_service import filter_articles, published_articles
+
+MIN_QUERY_LENGTH = 2
+LIMIT = 20
+
+
+def clean_query(query):
+    return (query or "").strip()
+
+
 def search_articles(query):
-    """
-    Search for articles based on a query string
-    and the similarity of the query string to the article title using trigram similarity.
-    """
-    if not query_pattern.match(query):
+    query = clean_query(query)
+    if len(query) < MIN_QUERY_LENGTH:
         return []
-    articles = news_article.objects.all()
-
-    if query:
-        articles = news_article.annotate(
-            similarity = TrigramSimilarity('title', query)
-        ).filter(
-            similarity__gt=0.3
-        ).order_by(
-            '-similarity'
-        )
-    else:
-        print('no articles found')
+    return list(filter_articles(published_articles(), query=query)[:LIMIT])
 
 
-    return articles
+def search_blog_posts(query):
+    query = clean_query(query)
+    if len(query) < MIN_QUERY_LENGTH:
+        return []
+    return list(
+        BlogPost.objects.filter(status=PostStatus.PUBLISHED)
+        .filter(Q(title__icontains=query) | Q(content__icontains=query))
+        .select_related("author")[:LIMIT]
+    )
 
-# searching through the forum posts based on a query string and the similarity of the query string to the forum post title using trigram similarity.
+
 def search_forum_posts(query):
-    """
-    Search through the forum posts based on a query string and the similarity of the query string to the forum post title using trigram similarity.
-    """
-    if not query_pattern.match(query):
+    query = clean_query(query)
+    if len(query) < MIN_QUERY_LENGTH:
         return []
-    from news_app.models.forum_post import ForumPost
-    forum_posts = ForumPost.objects.all()
-
-    if query:
-        forum_posts = ForumPost.annotate(
-            similarity = TrigramSimilarity('title', query)
-        ).filter(
-            similarity__gt=0.3
-        ).order_by(
-            '-similarity'
-        )
-    else:
-        print('no forum posts found')
-
-    return forum_posts
-
+    return list(
+        ForumPost.objects.filter(Q(title__icontains=query) | Q(content__icontains=query))
+        .select_related("author")[:LIMIT]
+    )

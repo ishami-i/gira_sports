@@ -1,3 +1,4 @@
-from .permissions import IsAuthenticated, IsAdmin, IsViewer, IsEditor, IsAuthor, IsChief
+from .roles import IsChiefEditor, CanWriteNews
+from .objects import CanModifyArticle, IsOwnerOrChief
 
-__all__ = ['IsAuthenticated', 'IsAdmin', 'IsViewer', 'IsEditor', 'IsAuthor', 'IsChief']
+__all__ = ["IsChiefEditor", "CanWriteNews", "CanModifyArticle", "IsOwnerOrChief"]

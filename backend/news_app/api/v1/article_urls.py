@@ -1,10 +1,16 @@
 from django.urls import path
-from news_app.views.article_views import trending_articles, get_all_articles, add_article, update_article, delete_article
+
+from news_app.views.article_views import (
+    ArticleCommentsView, ArticleDetailView, ArticleListCreateView, MyArticlesView,
+    ReviewQueueView, TrackViewView, TrendingArticlesView,
+)
 
 urlpatterns = [
-    path('trending/', trending_articles, name='trending-articles'),
-    path('all/', get_all_articles, name='all-articles'),
-    path('add/', add_article, name='add-article'),
-    path('update/<int:article_id>/<int:author_id>/', update_article, name='update-article'),
-    path('delete/<int:article_id>/<int:author_id>/', delete_article, name='delete-article'),
+    path("", ArticleListCreateView.as_view(), name="article-list"),
+    path("trending/", TrendingArticlesView.as_view(), name="article-trending"),
+    path("mine/", MyArticlesView.as_view(), name="article-mine"),
+    path("review/", ReviewQueueView.as_view(), name="article-review"),
+    path("<slug:slug>/", ArticleDetailView.as_view(), name="article-detail"),
+    path("<slug:slug>/view/", TrackViewView.as_view(), name="article-view"),
+    path("<slug:slug>/comments/", ArticleCommentsView.as_view(), name="article-comments"),
 ]
