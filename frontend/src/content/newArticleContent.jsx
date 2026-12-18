@@ -1,13 +1,13 @@
 
 const NewsArticleContent = ({ children }) => {
   return (
-    <article className="max-w-3xl mx-auto px-4 py-8 bg-white text-slate-950 font-serif antialiased selection:bg-amber-100">
+    <article className="max-w-3xl mx-auto px-4 py-6 sm:py-8 bg-page text-fg font-serif antialiased selection:bg-accent-200">
       {/* Article Typography Wrapper */}
       <div 
         className="
           text-lg md:text-xl 
           leading-relaxed md:leading-loose 
-          text-slate-800 
+          text-text-800 
           space-y-6 
           
           /* Drop Cap Styling (Applies to the very first letter of the first paragraph) */
@@ -18,7 +18,7 @@ const NewsArticleContent = ({ children }) => {
           first-of-type:p:first-letter:float-left 
           first-of-type:p:first-letter:mr-3 
           first-of-type:p:first-letter:mt-1 
-          first-of-type:p:first-letter:text-slate-900
+          first-of-type:p:first-letter:text-fg
           first-of-type:p:first-letter:leading-none
         "
       >

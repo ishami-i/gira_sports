@@ -16,19 +16,19 @@ const ArticleLayout = ({
   return (
     <div className="w-full">
       {(headline || byline) && (
-        <div className="max-w-3xl mx-auto px-4 pt-10 text-center">
+        <div className="max-w-3xl mx-auto px-4 pt-8 sm:pt-10 text-center">
           {kicker && (
             <span className="inline-block text-xs font-bold uppercase tracking-widest text-[var(--accent)] mb-3">
               {kicker}
             </span>
           )}
           {headline && (
-            <h1 className="font-serif text-3xl md:text-5xl font-bold tracking-tight text-slate-950 leading-tight">
+            <h1 className="font-serif text-3xl md:text-5xl font-bold tracking-tight text-fg leading-tight break-words">
               {headline}
             </h1>
           )}
           {(byline || publishedOn) && (
-            <p className="mt-4 text-sm text-slate-500">
+            <p className="mt-4 text-sm text-muted">
               {byline}
               {byline && publishedOn && " · "}
               {publishedOn}

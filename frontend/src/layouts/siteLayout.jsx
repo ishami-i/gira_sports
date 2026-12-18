@@ -4,7 +4,7 @@ import Footer from "../components/footer";
 
 const SiteLayout = () => {
   return (
-    <div className="site-frame bg-white">
+    <div className="site-frame bg-page">
       <Header />
       <main className="flex-1 flex flex-col">
         <Outlet />
