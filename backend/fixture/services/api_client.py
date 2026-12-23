@@ -2,21 +2,7 @@
 import os
 import requests
 
-from dotenv import load_dotenv
-
-
-load_dotenv()
-
 BASE_URL = "https://v3.football.api-sports.io"
-
-API_KEY = os.getenv("API_FOOTBALL_KEY")
-
-if not API_KEY:
-    raise ValueError("API_FOOTBALL_KEY is missing from environment variables.")
-
-HEADERS = {
-    "x-apisports-key": API_KEY
-}
 
 
 class APIFootballError(Exception):
@@ -36,12 +22,16 @@ def make_request(endpoint, params=None):
         Parsed JSON response.
     """
 
+    api_key = os.getenv("API_FOOTBALL_KEY")
+    if not api_key:
+        raise APIFootballError("API_FOOTBALL_KEY is not set.")
+
     url = f"{BASE_URL}/{endpoint.lstrip('/')}"
 
     try:
         response = requests.get(
             url,
-            headers=HEADERS,
+            headers={"x-apisports-key": api_key},
             params=params,
             timeout=30
         )

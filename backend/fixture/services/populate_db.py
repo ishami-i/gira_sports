@@ -31,7 +31,7 @@ def get_or_create_team(team_data):
         external_id=external_id,
         defaults={
             "name": team_data.get("name") or "",
-            "logo": team_data.get("logo"),
+            "logo": team_data.get("logo") or "",
         },
     )
 
@@ -70,10 +70,10 @@ def populate_leagues(data):
             external_id=external_id,
             defaults={
                 "name": item.get("name") or "",
-                "country": item.get("country"),
-                "country_code": item.get("country_code"),
-                "logo": item.get("logo"),
-                "flag": item.get("flag"),
+                "country": item.get("country") or "",
+                "country_code": item.get("country_code") or "",
+                "logo": item.get("logo") or "",
+                "flag": item.get("flag") or "",
             },
         )
 
@@ -179,16 +179,16 @@ def populate_fixtures(data):
                 "season": season,
                 "home_team": home_team,
                 "away_team": away_team,
-                "referee": item.get("referee"),
-                "timezone": item.get("timezone"),
+                "referee": item.get("referee") or "",
+                "timezone": item.get("timezone") or "",
                 "date": parse_datetime(item["date"])
                 if item.get("date") else None,
                 "venue_id": item.get("venue_id"),
-                "venue_name": item.get("venue_name"),
-                "venue_city": item.get("venue_city"),
-                "round": item.get("round"),
-                "status_long": item.get("status_long"),
-                "status_short": item.get("status_short"),
+                "venue_name": item.get("venue_name") or "",
+                "venue_city": item.get("venue_city") or "",
+                "round": item.get("round") or "",
+                "status_long": item.get("status_long") or "",
+                "status_short": item.get("status_short") or "",
                 "elapsed": item.get("elapsed"),
                 "extra_time": item.get("extra_time"),
                 "home_goals": item.get("home_goals"),
@@ -223,11 +223,11 @@ def populate_lineups(data, fixture_id):
             fixture=fixture,
             team=team,
             defaults={
-                "formation": item.get("formation"),
+                "formation": item.get("formation") or "",
                 "colors": item.get("colors") or {},
                 "coach_external_id": item.get("coach_external_id"),
-                "coach_name": item.get("coach_name"),
-                "coach_photo": item.get("coach_photo"),
+                "coach_name": item.get("coach_name") or "",
+                "coach_photo": item.get("coach_photo") or "",
             },
         )
 
@@ -243,7 +243,7 @@ def populate_lineups(data, fixture_id):
                 defaults={
                     "name": player_data.get("name") or "",
                     "number": player_data.get("number"),
-                    "position": player_data.get("position"),
+                    "position": player_data.get("position") or "",
                     "grid": player_data.get("grid"),
                     "is_starting": player_data.get("is_starting", False),
                     "sort_order": player_data.get("sort_order", 0),

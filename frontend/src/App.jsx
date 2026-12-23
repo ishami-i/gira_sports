@@ -2,7 +2,6 @@ import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
 import { AuthProvider } from './lib/AuthContext'
 import SiteLayout from './layouts/siteLayout'
 import HomePage from './content/HomePage'
-import PlaceholderPage from './content/PlaceholderPage'
 import ArticlePage from './content/ArticlePage'
 import EditorialWritingLayout from './content/WritingArticlePage'
 import BlogPage from './pages/BlogPage'
@@ -10,6 +9,7 @@ import CommunityPostPage from './pages/CommunityPostPage'
 import ForumsPage from './pages/ForumsPage'
 import ForumThreadPage from './pages/ForumThreadPage'
 import WatchPage from './pages/WatchPage'
+import ScoresPage from './pages/ScoresPage'
 import SearchPage from './pages/SearchPage'
 import DashboardPage from './pages/DashboardPage'
 import NotFoundPage from './pages/NotFoundPage'
@@ -28,7 +28,7 @@ function App() {
           <Route element={<SiteLayout />}>
             <Route index element={<Navigate to="/home" replace />} />
             <Route path="/home" element={<HomePage />} />
-            <Route path="/scores" element={<PlaceholderPage title="Scores & Fixtures" description="Live scores and upcoming fixtures land here soon." />} />
+            <Route path="/scores" element={<ScoresPage />} />
             <Route path="/watch" element={<WatchPage />} />
             <Route path="/blog" element={<BlogPage />} />
             <Route path="/blog/community" element={<BlogPage community />} />

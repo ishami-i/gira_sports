@@ -13,8 +13,11 @@ https://docs.djangoproject.com/en/6.0/ref/settings/
 import os
 from pathlib import Path
 
+from dotenv import load_dotenv
+
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
+load_dotenv(BASE_DIR / '.env')
 
 
 # Quick-start development settings - unsuitable for production
@@ -43,7 +46,6 @@ INSTALLED_APPS = [
     'corsheaders',
     'news_app',
     'fixture',
-    'rest_framework',
 ]
 
 AUTH_USER_MODEL = 'news_app.User'
@@ -143,3 +145,10 @@ CORS_ALLOWED_ORIGINS = [
         'CORS_ALLOWED_ORIGINS', 'http://localhost:5173,http://127.0.0.1:5173'
     ).split(',') if o
 ]
+
+# --- Fixtures & scores (api-football.com) ---
+# League IDs to follow, comma-separated. 39 = English Premier League.
+FIXTURE_LEAGUES = [int(x) for x in os.environ.get('FIXTURE_LEAGUES', '39').split(',') if x.strip()]
+# Leave unset to follow each league's current season.
+FIXTURE_SEASON = int(os.environ.get('FIXTURE_SEASON') or 0) or None
+FIXTURE_SYNC_HOURS = 6

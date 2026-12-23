@@ -9,5 +9,6 @@ urlpatterns = [
     path("v1/blog/", include("news_app.api.v1.blog_urls")),
     path("v1/forum/", include("news_app.api.v1.forum_urls")),
     path("v1/search/", include("news_app.api.v1.search_urls")),
+    path("v1/fixtures/", include("fixture.urls")),
     path("v1/videos/", include("news_app.api.v1.video_urls")),
 ]

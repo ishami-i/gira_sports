@@ -19,7 +19,7 @@ class LineupPlayer(models.Model):
     external_id = models.PositiveIntegerField()
     name = models.CharField(max_length=150)
 
-    number = models.PositiveIntegerField()
+    number = models.PositiveIntegerField(null=True, blank=True)
 
     position = models.CharField(
         max_length=1,

@@ -48,6 +48,9 @@ class Fixture(models.Model):
     score = models.JSONField(default=dict, blank=True)
     periods = models.JSONField(default=dict, blank=True)
 
+    # Last time we asked the API for this match's lineups (limits repeat calls)
+    lineups_checked_at = models.DateTimeField(null=True, blank=True)
+
     home_winner = models.BooleanField(null=True, blank=True)
     away_winner = models.BooleanField(null=True, blank=True)
 
