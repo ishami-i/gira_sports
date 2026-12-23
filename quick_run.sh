@@ -69,6 +69,12 @@ trap cleanup INT TERM EXIT
 
 ( cd "$BACKEND" && exec python manage.py runserver 127.0.0.1:8000 ) & PIDS+=($!)
 ( cd "$FRONTEND" && exec npm run dev -- --port 5173 --strictPort ) & PIDS+=($!)
+# Fixtures/scores: sync now if stale, then every 6 hours
+if grep -Eq '^API_FOOTBALL_KEY=.+' "$BACKEND/.env" 2>/dev/null || [ -n "${API_FOOTBALL_KEY:-}" ]; then
+  ( cd "$BACKEND" && PYTHONUNBUFFERED=1 exec python manage.py sync_fixtures --loop ) & PIDS+=($!)
+else
+  echo "==> No API_FOOTBALL_KEY in backend/.env - fixtures and scores will not sync."
+fi
 
 echo
 echo "  Gira Sports is starting:  http://localhost:5173   (API: http://127.0.0.1:8000)"
