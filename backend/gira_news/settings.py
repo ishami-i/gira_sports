@@ -42,6 +42,8 @@ INSTALLED_APPS = [
     'rest_framework.authtoken',
     'corsheaders',
     'news_app',
+    'fixture',
+    'rest_framework',
 ]
 
 AUTH_USER_MODEL = 'news_app.User'
