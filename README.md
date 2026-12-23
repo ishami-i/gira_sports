@@ -55,9 +55,14 @@ Nobody can pick their own role at sign-up; the chief editor promotes users in **
 See `backend/.env.example`. For production set `DJANGO_DEBUG=0`, a real `DJANGO_SECRET_KEY`, `DJANGO_ALLOWED_HOSTS`,
 `CORS_ALLOWED_ORIGINS`, and build the frontend with `VITE_API_URL` pointing at the API (`frontend/.env.example`).
 
-## Not built yet
+## Scores & fixtures (api-football.com)
 
-- **Scores & Fixtures**: needs a live-scores provider/API key chosen (page is still a placeholder).
+Put `API_FOOTBALL_KEY` in `backend/.env`; choose leagues with `FIXTURE_LEAGUES` (default `39`).
+
+- `python manage.py sync_fixtures` syncs once; `--loop` repeats every 6 hours (`quick_run.sh` starts this for you).
+- In production, run the loop under a process manager, or use cron: `0 */6 * * * cd /path/to/backend && venv/bin/python manage.py sync_fixtures`
+- `GET /api/v1/fixtures/?view=upcoming|results` reads the database only.
+- `GET /api/v1/fixtures/<id>/lineups/` reads the database; if lineups are missing it calls the API once and saves them (empty answers are retried after 10 minutes, or 24 hours for finished matches).
 
 ## Before launch
 
