@@ -8,15 +8,22 @@ __pycache__/
 *.pot
 *.pyc
 #*.db
-#*.sqlite3
-#db.sqlite3
-#media
+*.sqlite3
+db.sqlite3
+media
 #staticfiles
 
-# Virtual environment (for local development)
+# Virtual environments (for local development)
 venvplatform/
 venv/
-.env/
+.venv/
+
+# Environment variables (matches .env files anywhere in the repo)
+.env
+.env.*
+*.env
+!.env.example
+
 
 # Environment-specific files
 *.env
