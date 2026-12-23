@@ -1,0 +1,1 @@
+from fixture.services.api_client import get_leagues
