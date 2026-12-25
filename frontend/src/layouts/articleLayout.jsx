@@ -23,7 +23,7 @@ const ArticleLayout = ({
             </span>
           )}
           {headline && (
-            <h1 className="font-serif text-3xl md:text-5xl font-bold tracking-tight text-fg leading-tight break-words">
+            <h1 className="font-serif text-h1 font-bold tracking-tight text-fg leading-tight break-words">
               {headline}
             </h1>
           )}

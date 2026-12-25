@@ -27,7 +27,7 @@ const Articles = () => {
       </ChipRow>
       {list.loading ? <Loading /> : list.error ? <ErrorBox error={list.error} onRetry={list.reload} /> :
         list.items.length === 0 ? <Empty>No articles here yet.</Empty> : (
-          <div className="grid gap-8 md:grid-cols-3">{list.items.map((a) => <ArticleCard key={a.id} a={a} />)}</div>
+          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">{list.items.map((a) => <ArticleCard key={a.id} a={a} />)}</div>
         )}
       <LoadMore data={list} onMore={list.more} busy={list.busy} />
     </>
@@ -67,10 +67,10 @@ const Community = () => {
 
       {list.loading ? <Loading /> : list.error ? <ErrorBox error={list.error} onRetry={list.reload} /> :
         list.items.length === 0 ? <Empty>No community posts yet — be the first.</Empty> : (
-          <div className="grid gap-8 md:grid-cols-2">
+          <div className="grid gap-8 sm:grid-cols-2">
             {list.items.map((p) => (
               <Link key={p.id} to={`/blog/community/${p.slug}`} className="group block border-t border-[var(--border)] pt-5">
-                <h3 className="font-serif text-xl font-bold text-fg group-hover:underline">{p.title}</h3>
+                <h3 className="font-serif text-h5 font-bold text-fg group-hover:underline">{p.title}</h3>
                 <p className="mt-2 text-sm text-muted line-clamp-3">{p.content}</p>
                 <p className="mt-2 text-xs text-muted">{p.author_name} · {fmtDate(p.created_at)}</p>
               </Link>

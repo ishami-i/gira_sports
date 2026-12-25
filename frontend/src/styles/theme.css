@@ -1,145 +1,135 @@
 /* Gira Sports colour palette. Light and dark share the same token names; the scale is
    inverted in dark mode, so e.g. text-950 is always "strongest text" and background-50
    is always "page background". The theme is chosen by <html data-theme="light|dark">. */
-:root[data-theme="light"] {
-  --text-50: #eae9fc;
-  --text-100: #d4d2f9;
-  --text-200: #a9a5f3;
-  --text-300: #7e78ed;
-  --text-400: #534be7;
-  --text-500: #281fe0;
-  --text-600: #2018b4;
-  --text-700: #181287;
-  --text-800: #100c5a;
-  --text-900: #08062d;
-  --text-950: #040316;
-
-  --background-50: #ebebfa;
-  --background-100: #d6d6f5;
-  --background-200: #adadeb;
-  --background-300: #8585e0;
-  --background-400: #5c5cd6;
-  --background-500: #3333cc;
-  --background-600: #2929a3;
-  --background-700: #1f1f7a;
-  --background-800: #141452;
-  --background-900: #0a0a29;
-  --background-950: #050514;
-
-  --primary-50: #e8ffe5;
-  --primary-100: #d0ffcc;
-  --primary-200: #a2ff99;
-  --primary-300: #73ff66;
-  --primary-400: #44ff33;
-  --primary-500: #15ff00;
-  --primary-600: #11cc00;
-  --primary-700: #0d9900;
-  --primary-800: #096600;
-  --primary-900: #043300;
-  --primary-950: #021a00;
-
-  --secondary-50: #e7e5ff;
-  --secondary-100: #cfccff;
-  --secondary-200: #9e99ff;
-  --secondary-300: #6e66ff;
-  --secondary-400: #3d33ff;
-  --secondary-500: #0d00ff;
-  --secondary-600: #0a00cc;
-  --secondary-700: #080099;
-  --secondary-800: #050066;
-  --secondary-900: #030033;
-  --secondary-950: #01001a;
-
-  --accent-50: #e6e5ff;
-  --accent-100: #ceccff;
-  --accent-200: #9c99ff;
-  --accent-300: #6b66ff;
-  --accent-400: #3a33ff;
-  --accent-500: #0800ff;
-  --accent-600: #0700cc;
-  --accent-700: #050099;
-  --accent-800: #030066;
-  --accent-900: #020033;
-  --accent-950: #01001a;
-
-  /* semantic helpers (not part of the palette): accent that stays readable as text */
-  --accent-text: var(--accent-600);
-  --control-border: var(--background-400); /* form fields / outline buttons: >=3:1 against the page */
-  color-scheme: light;
-}
-
-:root[data-theme="dark"] {
-  --text-50: #040316;
-  --text-100: #08062d;
-  --text-200: #100c5a;
-  --text-300: #181287;
-  --text-400: #2018b4;
-  --text-500: #281fe0;
-  --text-600: #534be7;
-  --text-700: #7e78ed;
-  --text-800: #a9a5f3;
-  --text-900: #d4d2f9;
-  --text-950: #eae9fc;
-
-  --background-50: #050514;
-  --background-100: #0a0a29;
-  --background-200: #141452;
-  --background-300: #1f1f7a;
-  --background-400: #2929a3;
-  --background-500: #3333cc;
-  --background-600: #5c5cd6;
-  --background-700: #8585e0;
-  --background-800: #adadeb;
-  --background-900: #d6d6f5;
-  --background-950: #ebebfa;
-
-  --primary-50: #021a00;
-  --primary-100: #043300;
-  --primary-200: #096600;
-  --primary-300: #0d9900;
-  --primary-400: #11cc00;
-  --primary-500: #15ff00;
-  --primary-600: #44ff33;
-  --primary-700: #73ff66;
-  --primary-800: #a2ff99;
-  --primary-900: #d0ffcc;
-  --primary-950: #e8ffe5;
-
-  --secondary-50: #01001a;
-  --secondary-100: #030033;
-  --secondary-200: #050066;
-  --secondary-300: #080099;
-  --secondary-400: #0a00cc;
-  --secondary-500: #0d00ff;
-  --secondary-600: #3d33ff;
-  --secondary-700: #6e66ff;
-  --secondary-800: #9e99ff;
-  --secondary-900: #cfccff;
-  --secondary-950: #e7e5ff;
-
-  --accent-50: #01001a;
-  --accent-100: #020033;
-  --accent-200: #030066;
-  --accent-300: #050099;
-  --accent-400: #0700cc;
-  --accent-500: #0800ff;
-  --accent-600: #3a33ff;
-  --accent-700: #6b66ff;
-  --accent-800: #9c99ff;
-  --accent-900: #ceccff;
-  --accent-950: #e6e5ff;
-
-  --accent-text: var(--accent-800);
-  --control-border: var(--background-600);
-  color-scheme: dark;
-}
-
-/* Status colours for errors / warnings (not part of the brand palette); contrast-checked >= 4.5:1 */
-:root[data-theme="light"] {
-  --danger-bg: #fde8e8; --danger-border: #f2b3b3; --danger-text: #9b1c1c; --danger-fg: #b91c1c;
-  --warn-bg: #fef3c7;   --warn-text: #7c3a05;
-}
-:root[data-theme="dark"] {
-  --danger-bg: #3b0d0d; --danger-border: #7f1d1d; --danger-text: #fca5a5; --danger-fg: #f87171;
-  --warn-bg: #3a2a05;   --warn-text: #fcd34d;
-}
+   :root[data-theme="light"] {
+    --text-50: #f2f2f2;
+    --text-100: #e6e6e6;
+    --text-200: #cccccc;
+    --text-300: #b3b3b3;
+    --text-400: #999999;
+    --text-500: #808080;
+    --text-600: #666666;
+    --text-700: #4d4d4d;
+    --text-800: #333333;
+    --text-900: #1a1a1a;
+    --text-950: #0d0d0d;
+    --background-50: #f5f3f0;
+    --background-100: #ebe7e0;
+    --background-200: #d6cfc2;
+    --background-300: #c2b8a3;
+    --background-400: #ada085;
+    --background-500: #998866;
+    --background-600: #7a6d52;
+    --background-700: #5c523d;
+    --background-800: #3d3629;
+    --background-900: #1f1b14;
+    --background-950: #0f0e0a;
+    --primary-50: #e5f1ff;
+    --primary-100: #cce4ff;
+    --primary-200: #99c9ff;
+    --primary-300: #66adff;
+    --primary-400: #3392ff;
+    --primary-500: #0077ff;
+    --primary-600: #005fcc;
+    --primary-700: #004799;
+    --primary-800: #003066;
+    --primary-900: #001833;
+    --primary-950: #000c1a;
+    --secondary-50: #e6f5fe;
+    --secondary-100: #ceeafd;
+    --secondary-200: #9cd6fc;
+    --secondary-300: #6bc1fa;
+    --secondary-400: #39acf9;
+    --secondary-500: #0897f7;
+    --secondary-600: #0679c6;
+    --secondary-700: #055b94;
+    --secondary-800: #033d63;
+    --secondary-900: #021e31;
+    --secondary-950: #010f19;
+    --accent-50: #fef3e6;
+    --accent-100: #fee7cd;
+    --accent-200: #fccf9c;
+    --accent-300: #fbb76a;
+    --accent-400: #fa9f38;
+    --accent-500: #f98806;
+    --accent-600: #c76c05;
+    --accent-700: #955104;
+    --accent-800: #633603;
+    --accent-900: #321b01;
+    --accent-950: #190e01;
+    --accent-text: var(--accent-700);
+    --control-border: var(--background-500);
+    color-scheme: light;
+  }
+  
+  :root[data-theme="dark"] {
+    --text-50: #0d0d0d;
+    --text-100: #1a1a1a;
+    --text-200: #333333;
+    --text-300: #4d4d4d;
+    --text-400: #666666;
+    --text-500: #808080;
+    --text-600: #999999;
+    --text-700: #b3b3b3;
+    --text-800: #cccccc;
+    --text-900: #e6e6e6;
+    --text-950: #f2f2f2;
+    --background-50: #0f0e0a;
+    --background-100: #1f1b14;
+    --background-200: #3d3629;
+    --background-300: #5c523d;
+    --background-400: #7a6d52;
+    --background-500: #998866;
+    --background-600: #ada085;
+    --background-700: #c2b8a3;
+    --background-800: #d6cfc2;
+    --background-900: #ebe7e0;
+    --background-950: #f5f3f0;
+    --primary-50: #000c1a;
+    --primary-100: #001833;
+    --primary-200: #003066;
+    --primary-300: #004799;
+    --primary-400: #005fcc;
+    --primary-500: #0077ff;
+    --primary-600: #3392ff;
+    --primary-700: #66adff;
+    --primary-800: #99c9ff;
+    --primary-900: #cce4ff;
+    --primary-950: #e5f1ff;
+    --secondary-50: #010f19;
+    --secondary-100: #021d31;
+    --secondary-200: #033b63;
+    --secondary-300: #055894;
+    --secondary-400: #0676c6;
+    --secondary-500: #0893f7;
+    --secondary-600: #39a9f9;
+    --secondary-700: #6bbefa;
+    --secondary-800: #9cd4fc;
+    --secondary-900: #cee9fd;
+    --secondary-950: #e6f4fe;
+    --accent-50: #190e01;
+    --accent-100: #321b01;
+    --accent-200: #633603;
+    --accent-300: #955104;
+    --accent-400: #c76c05;
+    --accent-500: #f98806;
+    --accent-600: #fa9f38;
+    --accent-700: #fbb76a;
+    --accent-800: #fccf9c;
+    --accent-900: #fee7cd;
+    --accent-950: #fef3e6;
+    --accent-text: var(--accent-600);
+    --control-border: var(--background-600);
+    color-scheme: dark;
+  }
+  
+  /* Status colours for errors / warnings (not part of the brand palette); contrast-checked >= 4.5:1 */
+  :root[data-theme="light"] {
+    --danger-bg: #fde8e8; --danger-border: #f2b3b3; --danger-text: #9b1c1c; --danger-fg: #b91c1c;
+    --warn-bg: #fef3c7;   --warn-text: #7c3a05;
+  }
+  :root[data-theme="dark"] {
+    --danger-bg: #3b0d0d; --danger-border: #7f1d1d; --danger-text: #fca5a5; --danger-fg: #f87171;
+    --warn-bg: #3a2a05;   --warn-text: #fcd34d;
+  }
+  

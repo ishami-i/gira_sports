@@ -31,7 +31,7 @@ const Comments = ({ slug }) => {
 
   return (
     <section className="max-w-3xl mx-auto px-4 pb-16 w-full">
-      <h2 className="text-sm font-bold uppercase tracking-widest text-muted mb-4">Comments</h2>
+      <h2 className="font-serif text-h4 font-bold text-fg mb-4">Comments</h2>
       {user ? (
         <form onSubmit={submit} className="mb-8">
           <FormError>{error}</FormError>

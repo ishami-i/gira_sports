@@ -19,7 +19,7 @@ const CommunityPostPage = () => {
   return (
     <Page narrow>
       <Kicker>Community</Kicker>
-      <h1 className="font-serif text-3xl md:text-4xl font-bold text-fg !mt-2">{p.title}</h1>
+      <h1 className="font-serif text-h1 font-bold text-fg !mt-2">{p.title}</h1>
       <p className="text-sm text-muted mb-8">{p.author_name} · {fmtDate(p.created_at)}</p>
       <div className="font-serif text-lg leading-relaxed text-text-800 space-y-5"><Paragraphs text={p.content} /></div>
     </Page>

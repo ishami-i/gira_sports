@@ -10,7 +10,7 @@ const CHECK_EVERY = 5 * 60 * 1000;
 const NOT_PLAYING = ["NS", "TBD", "PST", "CANC", "ABD", "FT", "AET", "PEN", "AWD", "WO"];
 
 const fmtKickoff = (iso) =>
-  new Date(iso).toLocaleString(undefined, { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+  new Date(iso).toLocaleString(undefined, { weekday: "short", day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });
 
 function statusText(m) {
   if (m.status_short === "NS") return new Date(m.date) < new Date() ? "Awaiting update" : "Not started";
@@ -35,7 +35,7 @@ const Lineups = ({ id }) => {
     <div className="mt-4 grid gap-6 sm:grid-cols-2">
       {data.results.map((l) => (
         <div key={l.id} className="min-w-0">
-          <h3 className="font-serif text-lg font-bold text-fg">{l.team.name}</h3>
+          <h3 className="font-serif text-h5 font-bold text-fg">{l.team.name}</h3>
           <p className="text-xs text-muted">{[l.formation, l.coach_name && `Coach: ${l.coach_name}`].filter(Boolean).join(" · ")}</p>
           {[["Starting XI", true], ["Substitutes", false]].map(([label, starting]) => (
             <div key={label} className="mt-3">
@@ -60,7 +60,7 @@ const Lineups = ({ id }) => {
 const Match = ({ m }) => {
   const [open, setOpen] = useState(false);
   return (
-    <li className="border-t border-[var(--border)] py-4">
+    <li className={`min-w-0 border-t border-[var(--border)] py-4 ${open ? "md:col-span-2" : ""}`}>
       <p className="mb-2 text-xs text-muted">{m.league} · {fmtKickoff(m.date)} · {statusText(m)}</p>
       <Team team={m.home_team} goals={m.home_goals} />
       <Team team={m.away_team} goals={m.away_goals} />
@@ -74,8 +74,8 @@ const Match = ({ m }) => {
 
 const ScoresPage = () => {
   const [params, setParams] = useSearchParams();
-  const view = params.get("view") === "results" ? "results" : "upcoming";
-  const list = usePaged(`/fixtures/?view=${view}`);
+  const view = ["upcoming", "results"].includes(params.get("view")) ? params.get("view") : "all";
+  const list = usePaged(`/fixtures/?view=${view}&page_size=50`);
   const { reload } = list;
   const [synced, setSynced] = useState(null);
 
@@ -107,20 +107,20 @@ const ScoresPage = () => {
   }, [view]);
 
   return (
-    <Page narrow>
+    <Page>
       <PageTitle>Scores &amp; Fixtures</PageTitle>
       <ChipRow label="Matches">
-        {[["upcoming", "Fixtures"], ["results", "Results"]].map(([key, label]) => (
-          <button key={key} type="button" aria-pressed={view === key} className={chipClass(view === key)} onClick={() => setParams(key === "results" ? { view: key } : {})}>
+        {[["all", "All"], ["upcoming", "Fixtures"], ["results", "Results"]].map(([key, label]) => (
+          <button key={key} type="button" aria-pressed={view === key} className={chipClass(view === key)} onClick={() => setParams(key === "all" ? {} : { view: key })}>
             {label}
           </button>
         ))}
       </ChipRow>
       {synced && <p className="mb-4 text-xs text-muted">Scores last updated {fmtKickoff(synced)}. Refreshed every 6 hours.</p>}
       {list.loading ? <Loading /> : list.error && !list.items.length ? <ErrorBox error={list.error} onRetry={list.reload} /> :
-        !list.items.length ? <Empty>{view === "results" ? "No results yet." : "No upcoming fixtures yet."}</Empty> : (
+        !list.items.length ? <Empty>{{ all: "No matches in the database yet.", upcoming: "No upcoming fixtures yet.", results: "No results yet." }[view]}</Empty> : (
           <>
-            <ul>{list.items.map((m) => <Match key={m.external_id} m={m} />)}</ul>
+            <ul className="grid md:grid-cols-2 md:gap-x-10">{list.items.map((m) => <Match key={m.external_id} m={m} />)}</ul>
             <LoadMore data={list} onMore={list.more} busy={list.busy} />
           </>
         )}

@@ -14,7 +14,7 @@ const WatchPage = () => {
         data.results.length === 0 ? <Empty>No videos available right now.</Empty> : (
           <>
             {playing && (
-              <div className="mb-8 aspect-video w-full">
+              <div className="mb-8 mx-auto aspect-video w-full max-w-[calc(80dvh*16/9)]">
                 <iframe className="w-full h-full rounded-lg" src={`https://www.youtube-nocookie.com/embed/${playing}?autoplay=1`} title="Video player" allow="autoplay; encrypted-media; fullscreen" allowFullScreen />
               </div>
             )}

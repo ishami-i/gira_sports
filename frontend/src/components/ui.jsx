@@ -29,7 +29,7 @@ export const Page = ({ children, narrow = false }) => (
 export const PageTitle = ({ kicker = "Gira Sports", children }) => (
   <div className="mb-8">
     <Kicker>{kicker}</Kicker>
-    <h1 className="mt-2 font-serif text-3xl md:text-4xl font-bold text-fg !m-0 !mt-2 break-words">{children}</h1>
+    <h1 className="mt-2 font-serif text-h1 font-bold text-fg !m-0 !mt-2 break-words">{children}</h1>
   </div>
 );
 
@@ -58,7 +58,7 @@ export const FormError = ({ children }) =>
 export const ArticleCard = ({ a }) => (
   <Link to={`/blog/${a.slug}`} className="group block min-w-0 border-t border-[var(--border)] pt-5">
     <Kicker>{a.category_name}</Kicker>
-    <h3 className="mt-2 font-serif text-xl font-bold text-fg leading-snug group-hover:underline">{a.title}</h3>
+    <h3 className="mt-2 font-serif text-h5 font-bold text-fg leading-snug group-hover:underline">{a.title}</h3>
     {a.summary && <p className="mt-2 text-sm text-muted">{a.summary}</p>}
     <p className="mt-2 text-xs text-muted">{a.author_name} · {fmtDate(a.published_at)}</p>
   </Link>

@@ -9,9 +9,9 @@ const HomePage = () => {
   return (
     <div className="w-full">
       <section className="border-b border-[var(--border)]">
-        <div className="max-w-5xl mx-auto px-6 py-16 md:py-24 text-center">
+        <div className="max-w-5xl mx-auto px-6 py-12 md:py-24 [@media(max-height:500px)]:py-6 text-center">
           <span className="inline-block text-xs font-bold uppercase tracking-widest text-[var(--accent)] mb-4">Gira Sports</span>
-          <h1 className="font-serif text-4xl md:text-6xl font-bold tracking-tight text-fg leading-tight max-w-3xl mx-auto">
+          <h1 className="font-serif text-h1 font-bold tracking-tight text-fg leading-tight max-w-3xl mx-auto">
             The whole match, told properly.
           </h1>
           <p className="mt-5 text-lg text-muted max-w-xl mx-auto">
@@ -29,10 +29,10 @@ const HomePage = () => {
       </section>
 
       <section className="max-w-5xl mx-auto px-6 py-14 w-full">
-        <h2 className="text-sm font-bold uppercase tracking-widest text-muted mb-6">Top Stories</h2>
+        <h2 className="font-serif text-h4 font-bold text-fg mb-6">Top Stories</h2>
         {latest.loading ? <Loading /> : latest.error ? <ErrorBox error={latest.error} onRetry={latest.reload} /> :
           latest.data.results.length === 0 ? <Empty>No stories published yet.</Empty> : (
-            <div className="grid gap-8 md:grid-cols-3">
+            <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
               {latest.data.results.map((a) => <ArticleCard key={a.id} a={a} />)}
             </div>
           )}
@@ -40,7 +40,7 @@ const HomePage = () => {
 
       {trending.data?.length > 0 && (
         <section className="max-w-5xl mx-auto px-6 pb-14 w-full">
-          <h2 className="text-sm font-bold uppercase tracking-widest text-muted mb-6">Most read</h2>
+          <h2 className="font-serif text-h4 font-bold text-fg mb-6">Most read</h2>
           <ol className="space-y-3">
             {trending.data.map((a, i) => (
               <li key={a.id} className="flex gap-4 items-baseline">

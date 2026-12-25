@@ -160,7 +160,7 @@ const EditorialWritingLayout = () => {
             </span>
 
             {/* Dynamic Headline Render */}
-            <h3 className="font-serif text-xl font-bold tracking-tight text-fg leading-tight mb-4 break-words">
+            <h3 className="font-serif text-h5 font-bold tracking-tight text-fg leading-tight mb-4 break-words">
               {headline || "Untitled Working Draft"}
             </h3>
 

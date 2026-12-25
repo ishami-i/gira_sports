@@ -5,7 +5,7 @@ const PlaceholderPage = ({ title, description = "This section is coming soon." }
       <span className="text-xs font-bold uppercase tracking-widest text-[var(--accent)] mb-3">
         Gira Sports
       </span>
-      <h1 className="font-serif text-3xl md:text-4xl font-bold text-fg mb-3">
+      <h1 className="font-serif text-h1 font-bold text-fg mb-3">
         {title}
       </h1>
       <p className="text-muted max-w-md">{description}</p>
