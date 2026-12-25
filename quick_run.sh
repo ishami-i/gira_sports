@@ -45,6 +45,11 @@ fi
 
 [ "$RESET" = 1 ] && { echo "==> Resetting database"; rm -f db.sqlite3; }
 FIRST_RUN=0; [ -f db.sqlite3 ] || FIRST_RUN=1
+echo "==> Checking backend apps"
+python manage.py check
+# Without a migration file, "migrate" silently skips an app's tables (this hid the fixture app)
+python manage.py makemigrations --check --dry-run || {
+  echo "Some models have no migration. Run: cd backend && venv/bin/python manage.py makemigrations news_app fixture" >&2; exit 1; }
 echo "==> Applying migrations"
 python manage.py migrate -v0
 [ "$FIRST_RUN" = 1 ] && { echo "==> Seeding demo data"; python manage.py seed_demo; }
