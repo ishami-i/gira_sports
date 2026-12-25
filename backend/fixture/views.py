@@ -19,7 +19,7 @@ logger = logging.getLogger(__name__)
 
 
 class FixtureListView(ListAPIView):
-    """GET /fixtures/?view=upcoming|results (from the database only)."""
+    """GET /fixtures/?view=all|upcoming|results (from the database only)."""
     serializer_class = FixtureListSerializer
     pagination_class = StandardPagination
     permission_classes = [AllowAny]
@@ -27,7 +27,10 @@ class FixtureListView(ListAPIView):
 
     def get_queryset(self):
         matches = Fixture.objects.select_related("season__league", "home_team", "away_team")
-        if self.request.query_params.get("view") == "results":
+        view = self.request.query_params.get("view")
+        if view == "all":
+            return matches.order_by("date", "pk")
+        if view == "results":
             return matches.filter(status_short__in=FINISHED).order_by("-date", "pk")
         # Includes matches in play, whose kickoff is already in the past.
         since = timezone.now() - timedelta(hours=12)
